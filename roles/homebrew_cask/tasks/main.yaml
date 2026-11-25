@@ -47,7 +47,7 @@
       - raycast
       - slack
       - stablyai/orca/orca
-      - steipete/tap/codexbar
+      - codexbar
       - visual-studio-code
 
 - name: detect and repair missing cask artifacts
