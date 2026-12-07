@@ -9,6 +9,10 @@ dotfiles_exclude:
   - .worktrees
   - .gitignore
   - .pre-commit-config.yaml
+  - .github
+  - Makefile
+  - eval
+  - tests
 dotfiles_executable_dirs:
   - .claude/scripts
 
