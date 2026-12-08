@@ -51,19 +51,8 @@
       - visual-studio-code
 
 - name: detect and repair missing cask artifacts
-  ansible.builtin.shell:
-    cmd: |
-      set -e
-      cask="{{ item }}"
-      short="${cask##*/}"
-      caskroom="/opt/homebrew/Caskroom/$short"
-      [ -d "$caskroom" ] || exit 0
-      # resolve alias (e.g. google-cloud-sdk -> gcloud-cli) so find descends into the real Caskroom dir
-      caskroom=$(cd -P "$caskroom" 2>/dev/null && pwd) || exit 0
-      if find "$caskroom" -type l ! -exec test -e {} \; -print | grep -q .; then
-        brew reinstall --cask "$cask"
-        echo REPAIRED
-      fi
+  ansible.builtin.script:
+    cmd: "cask-repair.sh /opt/homebrew/Caskroom {{ item | quote }}"
   loop: "{{ homebrew_cask_list }}"
   register: homebrew_cask_repair
   changed_when: "'REPAIRED' in homebrew_cask_repair.stdout"
