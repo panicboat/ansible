@@ -22,6 +22,7 @@
     - scripts
     - homebrew
     - homebrew_cask
+    - codex_hooks
     - mac_app_store
     - nodejs
     - rust

@@ -1,0 +1,27 @@
+---
+# Orca and `herdr integration install codex` also write hooks.json, so the entry is merged instead of templating the file.
+- name: Check Codex hooks file
+  ansible.builtin.stat:
+    path: "{{ codex_hooks_path }}"
+  register: codex_hooks_stat
+
+- name: Read Codex hooks file
+  ansible.builtin.slurp:
+    src: "{{ codex_hooks_path }}"
+  register: codex_hooks_file
+  when: codex_hooks_stat.stat.exists
+
+- name: Create Codex home directory
+  ansible.builtin.file:
+    path: "{{ codex_hooks_path | dirname }}"
+    state: directory
+
+- name: Register gh-guard as a Codex PreToolUse hook
+  vars:
+    codex_hooks: "{{ (codex_hooks_file.content | b64decode | from_json) if codex_hooks_file.content is defined else {} }}"
+    codex_pre_tool_use: "{{ codex_hooks.hooks.PreToolUse | default([]) }}"
+  ansible.builtin.copy:
+    content: "{{ codex_hooks | combine({'hooks': {'PreToolUse': codex_pre_tool_use + [codex_gh_guard_hook]}}, recursive=true) | to_nice_json(indent=2) }}\n"
+    dest: "{{ codex_hooks_path }}"
+    mode: "0644"
+  when: codex_gh_guard_hook not in codex_pre_tool_use
