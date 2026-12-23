@@ -102,6 +102,8 @@ class DotfilesExcludeTest(unittest.TestCase):
             "tests/assert.sh",
             "eval/ablation/run.sh",
             ".github/workflows/check.yml",
+            "devcontainer/install.sh",
+            "devcontainer/tests/install.test.sh",
             ".githooks/tests/commit-msg.test.sh",
             ".claude/hooks/tests/gh-guard.test.py",
             ".claude/skills/report/tests/validate.test.py",

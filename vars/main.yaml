@@ -10,6 +10,7 @@ dotfiles_exclude:
   - .gitignore
   - .pre-commit-config.yaml
   - .github
+  - devcontainer
   - Makefile
   - eval
   - tests
